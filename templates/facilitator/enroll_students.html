@@ -29,7 +29,13 @@
             {% if enrolled_students %}
                 <ul class="list-group">
                     {% for student in enrolled_students %}
-                        <li class="list-group-item">{{ student.name }} {{ student.surname }} ({{ student.user_id }})</li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {{ student.name }} {{ student.surname }} ({{ student.user_id }})
+                            <form action="{{ url_for('unenroll_student', module_id=module.id, student_id=student.id) }}" method="post" style="display:inline;">
+                                {{ form.csrf_token }}
+                                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Unenroll this student?');">Unenroll</button>
+                            </form>
+                        </li>
                     {% endfor %}
                 </ul>
             {% else %}

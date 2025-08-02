@@ -9,6 +9,7 @@ from datetime import datetime, timedelta
 from flask_mail import Mail, Message
 from werkzeug.utils import secure_filename
 from wtforms import StringField, SelectMultipleField, PasswordField, SelectField, SubmitField, TextAreaField, IntegerField, DateTimeLocalField, BooleanField, RadioField
+from flask_migrate import Migrate
 #from wtforms import StringField, PasswordField, SelectField, SubmitField, TextAreaField, IntegerField, DateTimeLocalField, BooleanField
 #from wtforms.validators import DataRequired, Length, EqualTo
 from flask_wtf.file import FileField, FileRequired, FileAllowed
@@ -31,6 +32,7 @@ app.config['MAIL_PASSWORD'] = 'rufc leoy ymeb ywhm'  # Your Gmail app password
 
 mail = Mail(app)
 db = SQLAlchemy(app)  # Initialize db with the app
+migrate = Migrate(app, db)
 
 
 
@@ -123,7 +125,7 @@ class Module(db.Model):
     facilitator_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
     facilitator = db.relationship('User', backref='facilitated_modules', lazy=True)  # Add this relationship
     duration_months = db.Column(db.Integer)
-    files = db.relationship('ModuleFile', backref='module', lazy=True)
+    files = db.relationship('ModuleFile', backref='module', lazy=True, cascade="all, delete-orphan")
     students = db.relationship('User', secondary='enrollment', backref=db.backref('modules', lazy='dynamic'))
 
 class ModuleFile(db.Model):
@@ -547,6 +549,26 @@ def enroll_students(module_id):
 
         return render_template('facilitator/enroll_students.html', form=form, module=module, enrolled_students=enrolled_students)
     return redirect(url_for('login'))
+
+
+
+@app.route('/facilitator/modules/<int:module_id>/unenroll/<int:student_id>', methods=['POST'])
+def unenroll_student(module_id, student_id):
+    if 'user_id' in session and session['role'] == 'facilitator':
+        module = Module.query.get_or_404(module_id)
+        if module.facilitator_id != session['user_id']:
+            flash('You are not the facilitator for this module.', 'danger')
+            return redirect(url_for('facilitator_modules'))
+        student = User.query.get_or_404(student_id)
+        if student in module.students:
+            module.students.remove(student)
+            db.session.commit()
+            flash(f'{student.name} {student.surname} has been unenrolled from {module.module_name}.', 'success')
+        else:
+            flash('Student is not enrolled in this module.', 'warning')
+        return redirect(url_for('enroll_students', module_id=module_id))
+    return redirect(url_for('login'))
+
 
 @app.route('/facilitator/modules/upload/<int:module_id>', methods=['GET', 'POST'])
 def upload_module_file(module_id):
@@ -1012,4 +1034,4 @@ def email_group():
 if __name__ == '__main__':
     with app.app_context():
         db.create_all()
-    app.run(debug=True)
+    app.run(debug=False, host='0.0.0.0', port=5000)  # Run the app on all interfaces
