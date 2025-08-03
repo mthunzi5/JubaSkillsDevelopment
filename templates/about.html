@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}About Juba Skills Development Academy{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="card shadow-lg rounded-xl overflow-hidden border-0" style="background: #fff;">
+        <div class="row g-0">
+            <div class="col-md-7 p-5">
+                <h1 class="display-5 fw-bold" style="color: #bfa046;">Executive Summary</h1>
+                <p class="fs-5 text-muted mb-4">
+                    Juba Skills Development Academy is a black-female owned company that specializes in providing comprehensive HR consultancy services and training across various domains. Our diverse clients includes Government Departments, Private Companies, individuals, and other SMMES.
+                </p>
+                <p class="fs-5 text-muted mb-4">
+                    At Juba Skills Development Academy, we are committed to empowering our clients through tailored solutions that address their unique needs. Our services encompass a wide range of HR functions, including recruitment, employee relations, performance management, and organizational development. Additionally, we offer specialized training programs designed to enhance skills and foster professional growth in various fields.
+                </p>
+                <div class="p-4 rounded mb-4" style="background: #fffbe6; border-left: 5px solid #bfa046;">
+                    <h2 class="h5 mb-2" style="color: #bfa046;">Company Registration</h2>
+                    <p class="mb-0 text-dark">
+                        Juba Skills Development Academy is a private company registered in accordance with the Companies Act, Act 61 of 1973. And is BEE level one.
+                    </p>
+                </div>
+                <h2 class="h5 mt-4 mb-3" style="color: #bfa046;">Why Choose Us</h2>
+                <p class="text-muted mb-2">
+                    
+                </p>
+                <p class="text-muted mb-2">
+                    Our blended Learning approach and project procedures are professionally managed and seamlessly structured for conducting on-site, off site or virtual distance learning, adhering to strict SAQA, QCTO Occupational Qualifications and ETQA guidelines and qualification stipulations.
+                </p>
+                <ul class="text-muted mb-2" style="list-style: disc; margin-left: 1.5rem;">
+                    <li>We set the benchmark for service excellence by remaining flexible in our bottom-up top-down approach.</li>
+                    <li>We're here to understand your business needs and address your Skills Development and SED objectives while accommodating the ever-changing training and educational landscapes of the world at large.</li>
+                    <li>We start with the end in mind, managing expectations before implementation, ensuring a timeous and seamless rollout of service.</li>
+                    <li>We help your business bridge the divide between the classroom and the workplace, through the implementation of best practice 21st-century learning.</li>
+                    <li>We are a client-centric team that remains hands-on and engaged across regions and projects.</li>
+                    <li>Our primary service offering extends to project management and implementation of Learnerships, accredited Skills Training, Recognition of Prior Learning (RPL), Hybrid Hosted Learnership Projects for Learners with Disability, HR Consulting and Assessments through to Project-based Learnership and Internship Recruitment.</li>
+                </ul>
+                <h2 class="h5 mt-4 mb-3" style="color: #bfa046;">Every Empowered Story starts with Smarter Education</h2>
+                <p class="text-muted mb-2">
+                    Juba Skills Development Academy was founded with a vision firmly set on providing world-class globally recognised skills transfer solutions. We have established reputable standing amongst our esteemed multi-national and national clientele, Government and SETAS for services rendered in the Project Management of Skills Development and SED initiatives across South Africa.
+                </p>
+                <p class="text-muted mb-2">
+                    We deliver 100% competency and project success and remain the first choice amongst our clients for Learnership and Internship implementation including for the specialisation of Hybrid Hosted solutions for learners with a disability. Now, as South Africa moves forward into the age of occupational qualifications, we have prepared ourselves for the big migration. As a QCTO-accredited skills development provider, we have an unparalleled repertoire of occupational qualifications designed to enable our clients to seamlessly transition to a whole new way to preparing people for the future world of work.
+                </p>
+            </div>
+            <div class="col-md-5 d-flex flex-column align-items-center justify-content-center bg-white p-4">
+                <div class="mb-4 w-100">
+                    <img src="{{ url_for('static', filename='Founder.jpg') }}" alt="Founder" class="img-fluid rounded shadow" style="border: 3px solid #bfa046;">
+                    <div class="text-center mt-2 text-dark fw-semibold"> Founder</div>
+                </div>
+                <div class="mb-4 w-100">
+                    <img src="{{ url_for('static', filename='youth.jpg') }}" alt="Youth Empowerment" class="img-fluid rounded shadow" style="border: 3px solid #bfa046;">
+                    <div class="text-center mt-2 text-dark fw-semibold">Youth Empowerment</div>
+                </div>
+                <div class="mb-4 w-100">
+    <img src="https://placehold.co/400x220/bfa046/000000?text=JUBA+SKILLS" alt="Juba we trust" class="img-fluid rounded shadow" style="border: 3px solid #bfa046;">
+    <div class="text-center mt-2 text-dark fw-semibold">JUBA SKILLS</div>
+</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
